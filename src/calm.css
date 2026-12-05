@@ -371,3 +371,13 @@ body.editing .al-more{display:inline-flex;align-items:center;min-height:44px;mar
 .verse blockquote.daily .vsrc{grid-column:1/-1;margin:0;font-size:14px!important;color:#cfe0c6}
 .verse blockquote.daily .vsrc a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.verse blockquote.daily{grid-template-columns:1fr 1fr}.verse blockquote.daily .vv p{font-size:30px!important;line-height:1.2}}
+
+/* numer konta pod danymi kontaktowymi */
+.cinfo.bank{margin-top:8px}
+.bank .iban{font-weight:700;letter-spacing:.02em}
+.copy-iban{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 0 calc(7.5em + 16px);padding:0 18px;border:1.5px solid var(--spruce);border-radius:40px;background:#fff;color:var(--spruce);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.copy-iban:hover{background:var(--spruce);color:#fff}
+.copy-iban .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+body.editing .copy-iban{display:none}
+.bank .nw{white-space:nowrap}
+@media (max-width:520px){.copy-iban{margin-left:0}.cinfo.bank div{grid-template-columns:1fr;gap:4px}.bank .iban{white-space:nowrap;font-size:17px}}

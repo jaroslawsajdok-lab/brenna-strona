@@ -1306,6 +1306,16 @@ body.editing .al-more{display:inline-flex;align-items:center;min-height:44px;mar
 .verse blockquote.daily .vsrc a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.verse blockquote.daily{grid-template-columns:1fr 1fr}.verse blockquote.daily .vv p{font-size:30px!important;line-height:1.2}}
 
+/* numer konta pod danymi kontaktowymi */
+.cinfo.bank{margin-top:8px}
+.bank .iban{font-weight:700;letter-spacing:.02em}
+.copy-iban{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 0 calc(7.5em + 16px);padding:0 18px;border:1.5px solid var(--spruce);border-radius:40px;background:#fff;color:var(--spruce);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.copy-iban:hover{background:var(--spruce);color:#fff}
+.copy-iban .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+body.editing .copy-iban{display:none}
+.bank .nw{white-space:nowrap}
+@media (max-width:520px){.copy-iban{margin-left:0}.cinfo.bank div{grid-template-columns:1fr;gap:4px}.bank .iban{white-space:nowrap;font-size:17px}}
+
 </style></head>
 <body data-season="jesien">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="fglow"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".6" stop-color="#e8a24a" stop-opacity=".35"/><stop offset="1" stop-color="#e8a24a" stop-opacity="0"/></radialGradient><radialGradient id="starglow"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient><radialGradient id="whiteglow"><stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e1eb"/></linearGradient></defs></svg><a class="skip" href="#tresc">Przejdź do treści</a><header id="hero"><h1 class="sr">Parafia Ewangelicko-Augsburska Brenna-Górki</h1>
@@ -1574,12 +1584,17 @@ body.editing .al-more{display:inline-flex;align-items:center;min-height:44px;mar
  <div class="wrap">
   <h2 id="h-kon">Kontakt</h2>
   <div class="reach-in">
+   <div class="cinfo-col">
    <dl class="cinfo" data-edit="tekst" data-key="tekst-6">
     <div><dt>Kancelaria</dt><dd>ul. ks. E. Miklera 9a<br>43-438 Brenna</dd></div>
     <div><dt>Telefon</dt><dd><a href="tel:+48338536250">33 853 62 50</a></dd></div>
     <div><dt>E-mail</dt><dd><a href="mailto:brenna@luteranie.pl">brenna@luteranie.pl</a></dd></div>
     <div><dt>Godziny</dt><dd>wtorek 9:00–11:00<br>czwartek 15:30–17:00</dd></div>
    </dl>
+   <dl class="cinfo bank" data-edit="tekst" data-key="konto-1">
+    <div><dt>Konto parafii</dt><dd>Parafia Ewangelicko-Augsburska <span class="nw">Brenna-Górki</span><br>ul. ks. E. Miklera 9a, <span class="nw">43-438 Brenna</span><br>Nr rachunku IBAN:<br><span class="iban">PL 09 8126 1020 0040 1386 2000 0010</span></dd></div>
+   </dl>
+   </div>
    <div class="mapbox" id="dojazd">
     <div class="maptabs" role="tablist" aria-label="Wybierz kościół">
      <button type="button" role="tab" aria-selected="true" data-q="ul. ks. E. Miklera 9a, 43-438 Brenna" data-dir="ul.+ks.+E.+Miklera+9a,+43-438+Brenna">Brenna</button>
@@ -3233,6 +3248,16 @@ function toast(t){const el=document.createElement('div');el.className='ped-toast
   albums.addEventListener('click',e=>{const a=e.target.closest('.album');if(!a)return;e.preventDefault();if(editing()||e.target.closest('[data-ui]'))return;
    const p=photos(a);if(p.length)lightbox(p,a.querySelector('span')?.textContent||'')});}
 
+
+ // --- numer konta: „Kopiuj numer” (bierze numer ze strony w chwili kliknięcia, więc działa też po poprawce proboszcza) ---
+ const bank=document.querySelector('.bank');
+ if(bank){const b=document.createElement('button');b.type='button';b.className='copy-iban';b.dataset.ui='';
+  b.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>Kopiuj numer konta</span>';
+  bank.after(b);const lab=b.querySelector('span');
+  b.onclick=async()=>{const n=(bank.querySelector('.iban')?.textContent||'').replace(/\s/g,'');if(!n)return;
+   try{await navigator.clipboard.writeText(n);lab.textContent='Skopiowano'}
+   catch(e){const r=document.createRange();r.selectNodeContents(bank.querySelector('.iban'));const s=getSelection();s.removeAllRanges();s.addRange(r);lab.textContent='Zaznaczono – skopiuj (Ctrl+C)'}
+   setTimeout(()=>lab.textContent='Kopiuj numer konta',2500)}}
 })();
 
 // =====================================================================

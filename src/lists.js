@@ -125,4 +125,14 @@
   albums.addEventListener('click',e=>{const a=e.target.closest('.album');if(!a)return;e.preventDefault();if(editing()||e.target.closest('[data-ui]'))return;
    const p=photos(a);if(p.length)lightbox(p,a.querySelector('span')?.textContent||'')});}
 
+
+ // --- numer konta: „Kopiuj numer” (bierze numer ze strony w chwili kliknięcia, więc działa też po poprawce proboszcza) ---
+ const bank=document.querySelector('.bank');
+ if(bank){const b=document.createElement('button');b.type='button';b.className='copy-iban';b.dataset.ui='';
+  b.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>Kopiuj numer konta</span>';
+  bank.after(b);const lab=b.querySelector('span');
+  b.onclick=async()=>{const n=(bank.querySelector('.iban')?.textContent||'').replace(/\s/g,'');if(!n)return;
+   try{await navigator.clipboard.writeText(n);lab.textContent='Skopiowano'}
+   catch(e){const r=document.createRange();r.selectNodeContents(bank.querySelector('.iban'));const s=getSelection();s.removeAllRanges();s.addRange(r);lab.textContent='Zaznaczono – skopiuj (Ctrl+C)'}
+   setTimeout(()=>lab.textContent='Kopiuj numer konta',2500)}}
 })();
